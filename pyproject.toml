@@ -30,3 +30,12 @@ dev = ["pytest", "ruff"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["lfdft"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# physics-style names (l, m, I, J, K) are idiomatic here
+ignore = ["E741", "E743"]
