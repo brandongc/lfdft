@@ -1,10 +1,9 @@
-import pkg_resources
 import itertools
+from importlib.resources import files
 import numpy as np
-from string import maketrans
 from scipy.interpolate import UnivariateSpline as spline
-from scipy.integrate import simps
-from units import e2
+from scipy.integrate import simpson
+from lfdft.units import e2
 
 from lfdft.io import separator_string
 from lfdft.ylm import ylm
@@ -29,13 +28,12 @@ class Setup:
         self.lref = 1
 
         fname = 'data/' + symbol.lower() + '_pp.dat'                
-        datafile = pkg_resources.resource_stream(__name__, fname)
+        datafile = files('lfdft').joinpath(fname).read_text().splitlines()
         self.symbol = symbol
         self.fname = fname
         
         # python doesn't like 1D-2 formating (convert to 1E-2)
-        t = maketrans('D', 'E')
-        data = [l.translate(t).split() for l in datafile]
+        data = [l.replace('D', 'E').split() for l in datafile]
         
         line=0
         self.n = int(data[line][0])
@@ -55,9 +53,9 @@ class Setup:
 
         # create splines
         self.v_spline = {l:spline(x, v[l+1], s=0)
-                         for l in xrange(self.lmax+1)}
+                         for l in range(self.lmax+1)}
         self.u_spline = {l:spline(x, u[l+1], s=0)
-                         for l in xrange(self.lmax+1)}
+                         for l in range(self.lmax+1)}
 
         self.vnl_spline = {}
         self.psi_spline = {}
@@ -65,7 +63,7 @@ class Setup:
         psi = np.zeros_like(x)
         vnl = np.zeros_like(x)
             
-        for l in xrange(self.lmax+1):
+        for l in range(self.lmax+1):
             psi[1::] = u[l+1,1::]/(x[1::]**(l+1)*np.sqrt((2*l+1)/(4*np.pi)))
             vnl[1::] = (v[l+1,1::]-v[self.lref+1, 1::])*psi[1::]
             psi[0] = psi[1]
@@ -75,7 +73,7 @@ class Setup:
             self.vnl_spline[l] = spline(x,vnl,s=0)
             
 
-        self.L = [l for l in xrange(self.lmax+1) if l != self.lref]        
+        self.L = [l for l in range(self.lmax+1) if l != self.lref]        
         self.LM = list(itertools.chain.from_iterable(
                 range(l**2, (l+1)**2) for l in self.L))
         self.uVu = self.calculate_uVu()
@@ -92,8 +90,8 @@ class Setup:
 
         lm_index = 0
         for l in self.L:
-            uVuL = 4*np.pi*simps(self.psi(l,x)*self.vnl(l,x)*x**2 / (2*l+1), x)
-            for lm in xrange(l**2, (l+1)**2):
+            uVuL = 4*np.pi*simpson(self.psi(l,x)*self.vnl(l,x)*x**2 / (2*l+1), x)
+            for lm in range(l**2, (l+1)**2):
                 uVu[lm_index] = uVuL
                 lm_index += 1
         return uVu

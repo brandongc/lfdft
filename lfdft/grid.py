@@ -16,7 +16,7 @@ class GridDesc:
     todo: document class attributes
     """
     def __init__(self, p, atoms, out):
-        self.gpts = (atoms.unitcell / p['grid_spacing']).astype(np.int) + 1
+        self.gpts = (atoms.unitcell / p['grid_spacing']).astype(int) + 1
         self.n = self.gpts.prod()
         
         self.h = atoms.unitcell / self.gpts

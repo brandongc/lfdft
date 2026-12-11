@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.ndimage.filters import convolve, convolve1d
+from scipy.ndimage import convolve, convolve1d
 from lfdft.units import h2m
 
 # Expansion coefficients for finite difference Laplacian.  The numbers are      
@@ -102,5 +102,5 @@ class LFLaplacian:
 class LFKinetic(LFLaplacian):
     def __init__(self, grid):
         LFLaplacian.__init__(self,grid)
-        for i in xrange(3):
+        for i in range(3):
             self.M[i] *= -h2m

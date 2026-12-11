@@ -9,8 +9,8 @@ class Psolver:
         nabla = Laplacian(grid)
         self.A = LinearOperator((grid.n, grid.n),
                                 matvec = nabla.apply,
-                                dtype=np.float)
+                                dtype=float)
         
     def solve(self, b):
-        self.x, info = bicgstab(self.A,b,x0=self.x,tol=self.tol)        
+        self.x, info = bicgstab(self.A,b,x0=self.x,rtol=self.tol)        
         return self.x

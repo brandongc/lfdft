@@ -39,7 +39,7 @@ class SCF:
         self.out.write(separator_string('SCF LOOP'))
         self.out.write("{} | {} | {} | {} | {}\n".format(
             'iteration', 'Q', 'Energy', 'Density Error', 'Energy Error'))
-        for i in xrange(1, self.maxiter+1):
+        for i in range(1, self.maxiter+1):
             wfs.iterate(hamiltonian)
             density.update(wfs)
             hamiltonian.update(density)

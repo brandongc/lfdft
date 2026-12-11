@@ -17,7 +17,7 @@ def separator_string(txt=None, n=80, symbol='*', pad=1):
         return n*symbol + '\n'
     else:
         assert( len(txt) < n-4 )
-        n1 = n / 2 - len(txt) / 2
+        n1 = n // 2 - len(txt) // 2
         n2 = n - n1 - len(txt) - 2*pad                
         return n1*symbol + ' ' + txt + ' ' + n2*symbol + '\n'
         
@@ -43,6 +43,20 @@ def parse_input_file(infile):
                 options[key] = value
     return options
 
+def _convert(default, value):
+    """Convert value (str or native) to the type of default."""
+    if isinstance(default, bool):
+        if isinstance(value, str):
+            v = value.strip().lower()
+            if v in ('true', '1', 'yes', 'on'):
+                return True
+            if v in ('false', '0', 'no', 'off'):
+                return False
+            raise ValueError('Invalid boolean value: ' + value)
+        return bool(value)
+    return type(default)(value)
+
+
 def parse_options(opts):
     """Get calculation options from 'opts' dict()
     
@@ -50,15 +64,15 @@ def parse_options(opts):
     -Value's type determined from _default_parameters
     """
     options = dict(_default_parameters)
-    for key, value in opts.iteritems():
+    for key, value in opts.items():
         if key in _default_parameters:
             default_value = _default_parameters[key]
-            options[key] = type(default_value)(value)
+            options[key] = _convert(default_value, value)
     return options                
 
 def print_parameters(parameters, out):
     out.write(separator_string('Parameters'))
-    for k, v in parameters.iteritems():
+    for k, v in parameters.items():
         out.write('{} = {}\n'.format(k,v))
 
 def print_atoms(atoms, out):

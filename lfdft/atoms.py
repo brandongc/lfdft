@@ -20,7 +20,7 @@ class Atoms:
                                         '(3 values)'.format(atomfile) )
             positions = []
             symbols = []
-            for i in xrange(natoms):
+            for i in range(natoms):
                 symbol, x, y, z = f.readline().split()[:4]
                 symbols.append(symbol.lower())
                 positions.append([float(x), float(y), float(z)])
