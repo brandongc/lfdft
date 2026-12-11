@@ -1,29 +1,32 @@
 import numpy as np
+
 from lfdft.operators import Metric
+
 
 class Mixer:
     """Adapted from GPAW Pulay/DIIS mixer."""
+
     def __init__(self, grid, beta=0.1, nmaxold=7, weight=50.0):
         self.beta = beta
         self.nmaxold = nmaxold
         self.weight = weight
 
-        self.x_iG = [] #densities
-        self.R_iG = [] #Residuals
-        self.A_ii = np.zeros((0,0))
+        self.x_iG = []  # densities
+        self.R_iG = []  # Residuals
+        self.A_ii = np.zeros((0, 0))
         self.dNt = 1.0  # initial error
 
         if self.weight == 0.0:
             self.use_metric = False
-        else:            
+        else:
             self.use_metric = True
             self.metric = Metric(grid, self.weight)
-                
+
     def reset(self):
-        self.x_iG = [] #densities
-        self.R_iG = [] #Residuals
-        self.A_ii = np.zeros((0,0))
-        self.dNt = 1.0  # initial error        
+        self.x_iG = []  # densities
+        self.R_iG = []  # Residuals
+        self.A_ii = np.zeros((0, 0))
+        self.dNt = 1.0  # initial error
 
     def get_error(self):
         return self.dNt
@@ -36,22 +39,22 @@ class Mixer:
                 del self.R_iG[0]
                 iold = self.nmaxold
 
-            R_G = x - self.x_iG[-1]            
+            R_G = x - self.x_iG[-1]
             self.dNt = np.linalg.norm(R_G)
             self.R_iG.append(R_G)
 
-            A_ii = np.zeros((iold,iold))
+            A_ii = np.zeros((iold, iold))
             i2 = iold - 1
 
             if self.use_metric:
                 mR_G = self.metric.apply(R_G)
             else:
-                mR_G = R_G                
+                mR_G = R_G
 
             for i1, R_1G in enumerate(self.R_iG):
-                A_ii[i1,i2] = np.dot(R_1G, mR_G)
-                A_ii[i2,i1] = A_ii[i1,i2]
-            A_ii[:i2,:i2] = self.A_ii[-i2:, -i2:]
+                A_ii[i1, i2] = np.dot(R_1G, mR_G)
+                A_ii[i2, i1] = A_ii[i1, i2]
+            A_ii[:i2, :i2] = self.A_ii[-i2:, -i2:]
             self.A_ii = A_ii
 
             try:
