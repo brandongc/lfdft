@@ -1,5 +1,5 @@
 # lfdft
-###Density Functional Theory with Finite Difference and Lagrange Function Basis Set
+### Density Functional Theory with Finite Difference and Lagrange Function Basis Set
 A easy to run, understand and modify package allowing rapid implementation and testing of computational methods.
 
 ## Current features
