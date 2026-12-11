@@ -21,11 +21,18 @@ In general these features have been implemented, but need to be integrated with 
   * Complex potential transport
 
 ## Install
-Requirements: NumPy and SciPy.
-Installing in a [virtualenv](https://virtualenv.pypa.io) is recommended.
+Requires Python 3.10+ (NumPy and SciPy are installed automatically).
+
+With [uv](https://docs.astral.sh/uv/):
+
+    $ uv sync
+
+or with pip, preferably inside a virtual environment:
+
+    $ pip install .
 
 ## Usage
-After e.g. `python setup.py develop` to install the package run from the command line with `$ lfdft input_file`
+Run from the command line with `$ uv run lfdft input_file` (or `$ lfdft input_file` if installed with pip), e.g. `$ cd example/c2h4 && uv run lfdft control.inp`
 
 Atomic geometry is specified by [XYZ format](https://en.wikipedia.org/wiki/XYZ_file_format) where the comment line contains the unit cell size in Angstroms.
 Example C2H4 in 10.0 x 10.0 x 10.0 Angstrom box:
