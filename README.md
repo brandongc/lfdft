@@ -1,4 +1,6 @@
 # lfdft
+[![CI](https://github.com/brandongc/lfdft/actions/workflows/ci.yml/badge.svg)](https://github.com/brandongc/lfdft/actions/workflows/ci.yml)
+
 ### Density Functional Theory with Finite Difference and Lagrange Function Basis Set
 A easy to run, understand and modify package allowing rapid implementation and testing of computational methods.
 
