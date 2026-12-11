@@ -28,7 +28,6 @@ class Setup:
         data read from data/*_pp.dat files.
         TODO: expand documentation & cleanup
         """
-        self.lref = 1
 
         fname = "data/" + symbol.lower() + "_pp.dat"
         datafile = files("lfdft").joinpath(fname).read_text().splitlines()
@@ -42,6 +41,8 @@ class Setup:
         self.n = int(data[line][0])
         self.dx = float(data[line][1])
         self.lmax = int(data[line][2])
+        # local reference channel (s-only pseudopotentials, e.g. He, are all local)
+        self.lref = min(1, self.lmax)
         self.q = float(data[line][3])
 
         line = 1
